@@ -1,0 +1,68 @@
+Fusilli System Inspector 2.0 Beta | Developer Edition | PP4MNK
+GPL-3.0-only. Independent implementation inspired by Laptop Settings by pemasu.
+
+ES
+Instala el PET. Sustituye la versión 1.0 en las mismas rutas. Arranca desde
+Sistema o con fusilli-hardware --es. Necesita /usr/bin/python3 (3.6 o superior),
+PyGObject y GTK3. La terminal funciona sin GTK. No se instala ningún servicio.
+
+Hardware conserva los controles de 1.0. Aplicar pide confirmación y verifica
+los cambios por lectura. Deshacer intenta revertir el último lote una vez por
+sesión de edición. Un lote puede aplicarse parcialmente. Actualizar descarta
+ediciones. Algunos ajustes pueden persistir en el firmware. Los sensores se
+actualizan cada cuatro segundos mientras la vista está abierta.
+
+Developer y Diagnóstico son de consulta. Filtra por CONFIG_, un módulo, un
+nombre de dispositivo o un error. Copiar usa las líneas visibles y Guardar
+el resultado entero. Los saltos entre mensajes de arranque no miden por sí
+solos la duración de un servicio. Las entradas de autoinicio son candidatas.
+Firmware muestra referencias declaradas y mensajes del kernel. Un '?' indica
+que no se localizó el fichero en /lib/firmware, incluso si es opcional.
+ELF usa readelf sin ejecutar el binario. Los candidatos por nombre de biblioteca
+no demuestran compatibilidad ABI. Inspecciona binarios de procedencia conocida.
+
+Para comparar kernels, abre Informes, elige JSON y guarda un fichero por
+arranque en un disco persistente. En Comparar selecciona JSON A → B y abre
+primero el antiguo y luego el nuevo. Usa el mismo nivel de privacidad. JSON
+incluye opciones y módulos, los demás formatos son resúmenes. Sin config
+legible, una opción ausente no implica que esté desactivada.
+Reducir datos personales omite modelo, BIOS y campos de persistencia.
+Revisa siempre antes de compartir, especialmente las vistas completas de
+arranque, almacenamiento, Puppy y registros, que pueden incluir rutas, UUID
+y parámetros privados. No se transmite información automáticamente.
+
+EN
+Install the PET. It replaces 1.0 at the same paths. Start from System or run
+fusilli-hardware --en. Requires /usr/bin/python3 (3.6+), PyGObject and GTK3.
+CLI works without GTK. No background service.
+Hardware retains the 1.0 controls. Apply asks for confirmation and reads values
+back. Undo attempts to reverse the last batch once. Partial changes are
+possible. Refresh discards edits. Firmware may retain settings. Sensor readings
+refresh every four seconds while visible.
+Developer and Diagnostics are read-only. Filter lines by option, module, device
+or error. Copy uses visible lines, Save uses the whole result. Boot log gaps
+are not service timings. Startup entries are candidates. Firmware lists driver
+references and kernel messages. '?' means not located under /lib/firmware and
+may indicate optional files. ELF uses readelf without executing the target.
+Library name matches do not verify ABI compatibility. Use trusted binaries.
+
+For kernel comparisons select Reports, JSON and save one snapshot per boot on
+persistent storage. In Compare choose JSON A → B, then the old and new files
+in that order. Use the same privacy setting. JSON includes options and modules,
+other formats are summaries. A missing option may mean an unreadable config.
+Reduce personal data omits model, BIOS and persistence fields. Review before
+sharing, especially raw Boot, Storage, Puppy and Logs pages which may expose
+private paths, UUIDs and boot parameters. No automatic uploads.
+
+CLI
+fusilli-hardware --es --report
+fusilli-hardware --en --report md
+fusilli-hardware --report bbcode
+fusilli-hardware --report json > A.json
+fusilli-hardware --compare A.json B.json
+fusilli-hardware --elf /bin/ls
+fusilli-hardware --section 6
+--full includes additional identifying fields in reports.
+6 kernel, 7 modules, 8 firmware, 9 Puppy, 10 boot, 11 storage, 12 graphics,
+14 logs. Optional utilities by view: readelf, ldconfig, modinfo, lspci, lsusb,
+df, du, lsblk, smartctl, dmesg, wmctrl, glxinfo, xrandr, vulkaninfo, ps.
