@@ -187,6 +187,4 @@ Implementación independiente inspirada en **Laptop Settings** de **pemasu** par
 
 An independent implementation inspired by **Laptop Settings** by **pemasu** for EasyOS. The GPL applies to the Fusilli Hardware Manager code. The package includes the licence and a quick guide in `/usr/share/doc/fusilli-hardware/`.
 
-**Estado de las pruebas / Test status**  
-Se han probado la detección y la escritura con dispositivos simulados. Quedan pendientes las pruebas de la interfaz gráfica y del funcionamiento en equipos físicos.  
-Detection and write operations have been tested with simulated devices. Graphical interface and physical hardware testing are still pending.
+
